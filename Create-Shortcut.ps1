@@ -1,5 +1,10 @@
 $WshShell = New-Object -ComObject WScript.Shell
 $baseUrl = "https://raw.githubusercontent.com/jfeather78/winget-scripts/main"
+$shortcutDir = "C:\Users\localadmin\Desktop\customer-script-shortcuts"
+
+if (-not (Test-Path $shortcutDir)) {
+    New-Item -ItemType Directory -Path $shortcutDir | Out-Null
+}
 
 $shortcuts = @(
     @{ Name = "Winget Update - ALL (General)"; Script = "ALL-Update.ps1" }
@@ -13,7 +18,7 @@ $shortcuts = @(
 )
 
 foreach ($s in $shortcuts) {
-    $shortcutPath = "$env:USERPROFILE\Desktop\$($s.Name).lnk"
+    $shortcutPath = "$shortcutDir\$($s.Name).lnk"
 
     $Shortcut = $WshShell.CreateShortcut($shortcutPath)
     $Shortcut.TargetPath  = "powershell.exe"
@@ -30,4 +35,4 @@ foreach ($s in $shortcuts) {
 }
 
 Write-Host ""
-Write-Host "All shortcuts created on desktop." -ForegroundColor Cyan
+Write-Host "All shortcuts created in: $shortcutDir" -ForegroundColor Cyan
